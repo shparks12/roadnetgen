@@ -1,4 +1,4 @@
-from sub_example import add_one_point_five
+from .sub_example import add_one_point_five
 
 
 def add_one(num: int):
