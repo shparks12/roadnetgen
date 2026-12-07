@@ -1,2 +1,2 @@
-# road_network_gen
+# roadnetgen
 Algorithms for the generation of synthetic road networks.
