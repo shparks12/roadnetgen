@@ -35,10 +35,10 @@ def get_d_euc(graph: ig.Graph) -> np.ndarray:
 
 def create_graph_tot(delta_a: float | int, delta_b: float | int, *,
                      width_a: float | int | None = None, width_b: float | int | None = None,
-                     polygon: shapely.geometry.polygon.Polygon | None = None) -> tuple[ig.Graph, np.array]:
+                     polygon: shapely.geometry.polygon.Polygon | None = None) -> tuple[ig.Graph, np.ndarray]:
 
     """
-    Creates King's graph G_tot. Major and minor-axis distances ``delta_a`` and ``delta_b`` must be provided.
+    Creates King's graph G_tot (see paper). Major and minor-axis distances ``delta_a`` and ``delta_b`` must be provided.
 
     Two construction options are possible:
     1) Input major and minor-axis graph widths ``width_a`` and ``width_b`` to create a rectangular grid.
@@ -192,20 +192,20 @@ class MSCCellConfigs:
         MSCCellConfigs.all.append(self)
 
 
-def calc_circuity(graph: ig.Graph, euc_dist_array: np.ndarray) -> float:
+def calc_circuity(graph: ig.Graph, d_euc: np.ndarray = None) -> float:
     """
     Calculates the circuity of ``graph`` according to arc attribute ``length``.
 
     Given a directed, strongly connected igraph in which all arcs have attribute ``length`` and a Euclidean distance array
     that gives the Euclidean distance between all vertices in the igraph (must be same units as 'length'),
-    calculates the circuity of the igraph.
+    calculates the circuity of the graph.
 
     Parameters
     ----------
     graph : ig.Graph
         Directed, strongly connected graph in which all arcs have attribute ``length``.
 
-    euc_dist_array : np.array
+    d_euc : np.array
         (|V|, |V|) array specifying the Euclidean distances between all vertex pairs.
 
     Returns
@@ -234,15 +234,17 @@ def calc_circuity(graph: ig.Graph, euc_dist_array: np.ndarray) -> float:
     if not all(edge['length'] is not None for edge in graph.es):
         raise ValueError("At least some graph arcs are missing attribute ``length``.")
 
+    # If ``d_euc`` was not provided, calculate it
+    d_euc = get_d_euc(graph)
+
     # Calculate shortest-length path costs according to weight 'length'
-    route_dist_array = np.array(graph.distances(weights='length'))
+    d_route = np.array(graph.distances(weights='length'))
 
     # Collect the circuity of each vertex pair
-    path_circuity_array = np.divide(route_dist_array, euc_dist_array, where=(euc_dist_array != 0))
-    np.fill_diagonal(path_circuity_array, np.nan)  # self-loops should not be included in circuity calculation
+    circuities = np.divide(d_route, d_euc, out=np.full(d_route.shape, np.nan, dtype=float), where=(d_euc != 0))
 
     # Sum values for vertex pairs that are not self-loops to find graph circuity
-    circuity = 1 / num_v_pairs * np.nansum(path_circuity_array)
+    circuity = 1 / num_v_pairs * np.nansum(circuities)
 
     return circuity
 
