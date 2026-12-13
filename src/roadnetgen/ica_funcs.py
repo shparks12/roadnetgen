@@ -617,7 +617,7 @@ def ica(inefficiency_desired: float | int,
             else:
                 sum_improvement_time_by_candidate_arc_pair_dict[(i, j)] = sum_improvement_time_by_candidate_arc_dict[(i, j)]
 
-        # Get the maximum value arc pair
+        # Collect the maximum value arc pair
         upgrade_arc_pairs = [max(sum_improvement_time_by_candidate_arc_pair_dict,
                                  key=sum_improvement_time_by_candidate_arc_pair_dict.get)]
 
