@@ -21,7 +21,7 @@ class RoadType:
         name: str,
         speed: float,
         plot_color: str = "gray",
-        plot_thickness: float = 1,) -> None:
+            plot_thickness: float = 1) -> None:
         """
         Initializes a roadway speed class.
 
@@ -62,7 +62,9 @@ class RoadType:
         return self.name
 
 
-def sample_k_l_pairs(n: int, num_v: int, num_v_pairs: int):
+def sample_k_l_pairs(n: int,
+                     num_v: int,
+                     num_v_pairs: int):
     """
     Samples ``n`` directed k, l vertex pairs without replacement to estimate arc upgrade marginal benefits.
 
@@ -128,7 +130,8 @@ def create_adjacency_dict(graph: ig.Graph):
     return adjacency_dict
 
 
-def collect_max_closeness_centrality_arc(arcs: list[tuple[int, int]], d_route: np.ndarray):
+def collect_max_closeness_centrality_arc(arcs: list[tuple[int, int]],
+                                         d_route: np.ndarray):
     """
     Selects the arc with highest closeness centrality. The cardinality of the arc set, a normalization term,
     is omitted from the numerator.
@@ -381,9 +384,13 @@ def collect_graph_from_last_iterations(arc_class_array: np.ndarray,
     return arc_class_array, final_inefficiency, np.min(diff_inefficiency)
 
 
-def ica(inefficiency_desired: float | int, graph_c: ig.Graph, road_types,
-        num_iter_before_tabu: int = 50, min_number_candidates: int = 50,
-        sample_size: int = 350, verbose: bool = False):
+def ica(inefficiency_desired: float | int,
+        graph_c: ig.Graph,
+        road_types: list[RoadType],
+        num_iter_before_tabu: int = 50,
+        min_number_candidates: int = 50,
+        sample_size: int = 350,
+        verbose: bool = False):
     """
     Executes the Inefficiency-Control Algorithm (ICA) to increase the speeds of arcs in ``graph_c``
     to approach ``inefficiency_desired``.
@@ -419,6 +426,9 @@ def ica(inefficiency_desired: float | int, graph_c: ig.Graph, road_types,
     inefficiency : float
         Graph inefficiency associated with ``graph_c_i``.
     """
+
+    if verbose:
+        print(f'Starting ICA.')
 
     # Set the circuity-controlled graph as ``graph_cur``
     graph_cur = graph_c.copy()
@@ -667,7 +677,7 @@ def ica(inefficiency_desired: float | int, graph_c: ig.Graph, road_types,
         if iter_num % 10 == 0:
             if verbose:
                 print(f'Iteration {iter_num}')
-                print(f'Calculated graph inefficiency: {graph_cur_inefficiency}')
+                print(f'Calculated graph inefficiency: {np.round(graph_cur_inefficiency, 4)}')
 
             # If the iteration numnber is divisible by 10 with an inefficiency gap of 0.1 or less,
             # resave all data required to restart the heuristic from that iteration as a new milestone.
@@ -788,7 +798,7 @@ def ica(inefficiency_desired: float | int, graph_c: ig.Graph, road_types,
     inefficiency = best_final_inefficiency
 
     if verbose:
-        print(f'ICA completed. Final graph inefficiency: {inefficiency}')
+        print(f'ICA completed. Final graph inefficiency: {np.round(inefficiency, 4)}')
 
     return graph_c_i, inefficiency
 

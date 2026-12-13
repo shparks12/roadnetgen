@@ -33,8 +33,11 @@ def get_d_euc(graph: ig.Graph) -> np.ndarray:
     return d_euc
 
 
-def create_graph_tot(delta_a: float | int, delta_b: float | int, *,
-                     width_a: float | int | None = None, width_b: float | int | None = None,
+def create_graph_tot(delta_a: float | int,
+                     delta_b: float | int,
+                     *,
+                     width_a: float | int | None = None,
+                     width_b: float | int | None = None,
                      polygon: shapely.geometry.polygon.Polygon | None = None) -> tuple[ig.Graph, np.ndarray]:
 
     """
@@ -192,7 +195,8 @@ class MSCCellConfigs:
         MSCCellConfigs.all.append(self)
 
 
-def calc_circuity(graph: ig.Graph, d_euc: np.ndarray = None) -> float:
+def calc_circuity(graph: ig.Graph,
+                  d_euc: np.ndarray = None) -> float:
     """
     Calculates the circuity of ``graph`` according to arc attribute ``length``.
 
@@ -235,7 +239,8 @@ def calc_circuity(graph: ig.Graph, d_euc: np.ndarray = None) -> float:
         raise ValueError("At least some graph arcs are missing attribute ``length``.")
 
     # If ``d_euc`` was not provided, calculate it
-    d_euc = get_d_euc(graph)
+    if not d_euc:
+        d_euc = get_d_euc(graph)
 
     # Calculate shortest-length path costs according to weight 'length'
     d_route = np.array(graph.distances(weights='length'))
@@ -249,7 +254,8 @@ def calc_circuity(graph: ig.Graph, d_euc: np.ndarray = None) -> float:
     return circuity
 
 
-def calc_inefficiency(graph: ig.Graph, max_speed: float | int) -> float:
+def calc_inefficiency(graph: ig.Graph,
+                      max_speed: float | int) -> float:
     """
     Calculates the inefficiency of directed, strongly connected igraph ``graph``
     according to arc attributes ``length`` and ``travel_time`` and normalizing maximum speed ``max_speed``.

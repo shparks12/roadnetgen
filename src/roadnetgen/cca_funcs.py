@@ -6,8 +6,10 @@ from .network_analysis_funcs import *
 from .helper_funcs import list_of_floats
 
 
-def identify_crossing_arcs(graph: ig.Graph, coordinates_to_vertex_id_dict: dict,
-                           delta_a: float | int, delta_b: float | int) -> dict:
+def identify_crossing_arcs(graph: ig.Graph,
+                           coordinates_to_vertex_id_dict: dict,
+                           delta_a: float | int,
+                           delta_b: float | int) -> dict:
     """
     Generates a dictionary reporting whether each pair of arcs in ``graph`` cross.
     Pairs of crossing arcs render the graph non-planar.
@@ -79,7 +81,8 @@ def identify_crossing_arcs(graph: ig.Graph, coordinates_to_vertex_id_dict: dict,
     return dict(crossing_arc_dict)
 
 
-def report_conflicting_arcs(arc: tuple, crossing_arc_dict: dict) -> set[tuple]:
+def report_conflicting_arcs(arc: tuple,
+                            crossing_arc_dict: dict) -> set[tuple]:
     """
     Returns a set of arcs that cross input ``arc``.
     All arcs are given as (i, j) tuples.
@@ -106,7 +109,9 @@ def report_conflicting_arcs(arc: tuple, crossing_arc_dict: dict) -> set[tuple]:
     return conflicting_arcs
 
 
-def remove_crossing_arcs(graph: ig.Graph, crossing_arc_dict: dict, arcs_to_check: set) -> ig.Graph:
+def remove_crossing_arcs(graph: ig.Graph,
+                         crossing_arc_dict: dict,
+                         arcs_to_check: set) -> ig.Graph:
     """
     Remove arcs from input ``graph`` that cross arcs in set ``arcs_to_check``.
 
@@ -218,7 +223,8 @@ def collect_max_circuity_path(circuities: np.ndarray,
     return max_path_circuity_index
 
 
-def find_non_dominated_vertex_pairs(k: int, l: int,
+def find_non_dominated_vertex_pairs(k: int,
+                                    l: int,
                                     vertex_pairs_to_test: list[tuple[int, int]],
                                     d_route_LB: np.ndarray,
                                     d_route: np.ndarray,
@@ -334,12 +340,16 @@ def compute_shortest_sub_paths(vertex_pairs_to_test_adj: list[tuple[int, int]],
     return shortest_subpaths_optimal_dict
 
 
-def check_sub_path(k_prime: int, l_prime: int,
+def check_sub_path(k_prime: int,
+                   l_prime: int,
                    k: int, l: int,
-                   graph_cur: ig.Graph, graph_cur_arcs: set,
-                   d_route: np.ndarray, d_euc: np.ndarray,
+                   graph_cur: ig.Graph,
+                   graph_cur_arcs: set,
+                   d_route: np.ndarray,
+                   d_euc: np.ndarray,
                    d_route_LB: np.ndarray,
-                   tol: float, subpath_optimal_vertices: list):
+                   tol: float,
+                   subpath_optimal_vertices: list):
     """
     Evaluates a sub-path upgrade and its effect on the path circuity from ``k`` to ``l``.
 
@@ -397,14 +407,6 @@ def check_sub_path(k_prime: int, l_prime: int,
         arcs. Returns ``None`` if the candidate is rejected.
     """
 
-
-
-    """
-    Checks a given sub-path from k' to l' to determine if it can be shortened by adding arcs
-    from the possible graph to the current graph, and if so,
-    what the circuity of the resulting full path from k to l would be.
-    """
-
     # Before computing optimal sub-path, check if conditions are met.
     # I.e., do we need to calculate the optimal sub-path?
     subpath_current_length = d_route[k_prime, l_prime]
@@ -446,13 +448,15 @@ def check_sub_path(k_prime: int, l_prime: int,
     return subpath_optimal_added_arcs, path_upgraded_optimal_circuity
 
 
-def explore_possible_upgrades(k: int, l: int,
+def explore_possible_upgrades(k: int,
+                              l: int,
                               graph_cur: ig.Graph,
                               graph_pos: ig.Graph,
                               d_route: np.ndarray,
                               d_euc: np.ndarray,
                               d_route_LB: np.ndarray,
-                              delta_a: float | int, delta_b: float | int,
+                              delta_a: float | int,
+                              delta_b: float | int,
                               circuity_desired: float | int):
     """
     Identifies candidate arc additions to reduce the circuity from ``k`` to ``l``.
@@ -593,7 +597,8 @@ def explore_possible_upgrades(k: int, l: int,
         return possible_upgrades_dict
 
 
-def find_closest_circuity_subpath(possible_upgrades_dict: dict, circuity_desired: float | int):
+def find_closest_circuity_subpath(possible_upgrades_dict: dict,
+                                  circuity_desired: float | int):
     """
     Selects the candidate sub-path upgrade with circuity closest to the target.
 
@@ -622,15 +627,6 @@ def find_closest_circuity_subpath(possible_upgrades_dict: dict, circuity_desired
         Path circuity associated with the selected candidate upgrade.
         Returns ``None`` if no entries contain a candidate circuity.
         """
-
-
-    """
-    Within two-level nested dictionary 'possible_upgrades_dict', finds the value
-    of dictionary key 'circuity_path_upgraded_optimal' among all second-level keys with that name
-    closest to 'circuity_desired'.
-    If multiple possible sets of upgraded arcs are possible that result in the same optimal circuity value,
-    that set with the smallest cardinality is chosen.
-    """
 
     return min(
         ((vertex_pair, sub_dict['circuity_path_upgraded_optimal'],
@@ -699,7 +695,8 @@ def collect_graph_from_last_iterations(graph_cur: ig.Graph,
 def cca_1(graph_tot: ig.Graph,
           d_euc: np.ndarray,
           coordinates_to_vertex_id_dict: dict,
-          delta_a: float | int, delta_b: float | int) -> ig.Graph:
+          delta_a: float | int,
+          delta_b: float | int) -> ig.Graph:
     """
     Executes the CCA-1, returning a sub-graph of ``graph_tot`` that is planar and minimally strongly-connected (MSC).
 
@@ -844,10 +841,16 @@ def cca_1(graph_tot: ig.Graph,
 
 # TODO - create an inputs object to store things like width, step-size, desired circuity and inefficiency, and parameters such as d_route_max and d_euc_max
 
-def cca_2(circuity_desired: float | int, graph_msc: ig.Graph, graph_tot: ig.Graph,
-          delta_a: float | int, delta_b: float | int,
-          d_euc: np.ndarray, coordinates_to_vertex_id_dict: dict,
-          d_euc_max: float | int, d_route_max: float | int, verbose: bool = False):
+def cca_2(circuity_desired: float | int,
+          graph_msc: ig.Graph,
+          graph_tot: ig.Graph,
+          delta_a: float | int,
+          delta_b: float | int,
+          d_euc: np.ndarray,
+          coordinates_to_vertex_id_dict: dict,
+          d_euc_max: float | int,
+          d_route_max: float | int,
+          verbose: bool = False):
     """
     Executes the CCA-2, which re-adds arcs to ``graph_msc`` from ``graph_tot`` such that
     the circuity of the returned graph approaches ``circuity_desired``.
@@ -1041,7 +1044,7 @@ def cca_2(circuity_desired: float | int, graph_msc: ig.Graph, graph_tot: ig.Grap
 
         # Print iteration number if ``verbose``
         if iter_num % 100 == 0 and verbose:
-            print(f'Iteration {iter_num}. Current graph circuity: {circuity_graph_cur}')
+            print(f'Iteration {iter_num}. Current graph circuity: {np.round(circuity_graph_cur, 4)}')
 
         # Increment the iteration number
         iter_num += 1
@@ -1119,13 +1122,17 @@ def cca_2(circuity_desired: float | int, graph_msc: ig.Graph, graph_tot: ig.Grap
             best_graph_c = graph_c_rerun.copy()
             best_final_circuity = final_circuity_rerun
             best_final_circuity_diff = final_circuity_diff_rerun
-            # print(f'New best circuity: {best_final_circuity}')
 
     return best_graph_c, best_final_circuity
 
 
-def cca(circuity_desired: float | int, graph_tot: ig.Graph, delta_a: float | int, delta_b: float | int,
-        d_euc_max: float | int, d_route_max: float | int, verbose: bool = False):
+def cca(circuity_desired: float | int,
+        graph_tot: ig.Graph,
+        delta_a: float | int,
+        delta_b: float | int,
+        d_euc_max: float | int,
+        d_route_max: float | int,
+        verbose: bool = False):
     """
     Executes the Circuity-Control Algorithm (CCA) to find a strongly-connected sub-graph of ``graph_tot``
     with circuity approaching ``circuity_desired``.
@@ -1162,6 +1169,9 @@ def cca(circuity_desired: float | int, graph_tot: ig.Graph, delta_a: float | int
         Graph circuity associated with ``graph_c``.
     """
 
+    if verbose:
+        print(f'Starting CCA.')
+
     # Create array of Euclidean distances between all vertex pairs
     d_euc = get_d_euc(graph_tot)
 
@@ -1192,6 +1202,6 @@ def cca(circuity_desired: float | int, graph_tot: ig.Graph, delta_a: float | int
                               d_euc_max, d_route_max, verbose)
 
     if verbose:
-        print(f'CCA completed. Final graph circuity: {circuity}')
+        print(f'CCA completed. Final graph circuity: {np.round(circuity, 4)}')
 
     return graph_c, circuity
