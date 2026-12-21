@@ -1,6 +1,6 @@
 # roadnetgen
 
-This package generates synthetic road networks with user-controlled properties for transportation research and development. For more information on the generation procedure and use cases, see the upcoming paper "Roads Before Routes: Algorithmic Design of Networks with Target Travel Impedance" by Steven Parks, Selene Silvestri, and Matthias Winkenbach** in *Transportation Science*.
+This package generates synthetic road networks with user-controlled properties for transportation research and development. For more information on the generation procedure and use cases, see the upcoming paper "Roads Before Routes: Algorithmic Design of Networks with Target Travel Impedance" by Steven Parks, Selene Silvestri, and Matthias Winkenbach in *Transportation Science*.
 
 ## Controlled network properties
 
