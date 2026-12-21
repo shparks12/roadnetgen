@@ -88,7 +88,7 @@ plt.show()
 
 The CCA distance bounds limit which paths are considered for upgrades; they do not redefine the graph-wide circuity metric. Tight bounds can leave no eligible paths.
 
-## Working with the output
+## Working with generated networks
 
 The returned graph stores:
 
