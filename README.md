@@ -14,7 +14,7 @@ The package generates networks with user-desired average distance connectivity (
 
 ![inefficiency_visualization.png](Graphics/inefficiency_visualization.png)
 
-Circuity and inefficiency are defined as mathematically independent. The network generation process is thus divided across two steps. Given a set of intersections (vertices) uniformly distributed across a user-specified envelope, the Circuity-Control Algorithm (CCA) identifies which road segments (arcs) should connect them to approach user-desired circuity. The Inefficiency-Control Algorithm (ICA) determines the free-flow travel speed of each arc from a set of options to approach user-desired inefficiency.
+Circuity and inefficiency are mathematically independent. The network generation process is thus divided across two steps. Given a set of intersections (vertices) uniformly distributed across a user-specified envelope, the Circuity-Control Algorithm (CCA) identifies which road segments (arcs) should connect them to approach user-desired circuity. The Inefficiency-Control Algorithm (ICA) determines the free-flow travel speed of each arc from a set of options to approach user-desired inefficiency.
 
 ## Installation
 
