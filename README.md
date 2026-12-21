@@ -1,14 +1,6 @@
 # roadnetgen
 
-This package generates synthetic road networks with user-controlled properties for transportation research and development.
-
-
-
-
-
-The package  implements the Circuity-Control Algorithm (CCA) and Inefficiency-Control Algorithm (ICA) described in **Roads Before Routes: Algorithmic Design of Networks with Target Travel Impedance by Steven Parks, Selene Silvestri, and Matthias Winkenbach** (*Transportation Science*).
-
-The package provides stylized, directed road networks for routing experiments, scenario analysis, and studying how network structure affects transportation outcomes. Networks are constructed on a regular grid within rectangular or convex-polygon boundaries. CCA selects a planar, strongly connected set of arcs; ICA assigns roadway speed classes to approach a target inefficiency.
+This package generates synthetic road networks with user-controlled properties for transportation research and development. For more information on the generation procedure and use cases, see the upcoming paper "Roads Before Routes: Algorithmic Design of Networks with Target Travel Impedance" by Steven Parks, Selene Silvestri, and Matthias Winkenbach** in *Transportation Science*.
 
 ## Controlled network properties
 
