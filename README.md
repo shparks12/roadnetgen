@@ -10,17 +10,19 @@ The package  implements the Circuity-Control Algorithm (CCA) and Inefficiency-Co
 
 The package provides stylized, directed road networks for routing experiments, scenario analysis, and studying how network structure affects transportation outcomes. Networks are constructed on a regular grid within rectangular or convex-polygon boundaries. CCA selects a planar, strongly connected set of arcs; ICA assigns roadway speed classes to approach a target inefficiency.
 
-## What the package controls
+## Controlled network properties
 
-- **Circuity:** shortest routing distance divided by straight-line distance, averaged over all ordered pairs of distinct vertices. A value of 1 represents direct travel.
+The package generates networks with user-desired average distance connectivity (circuity) and time connectivity (inefficiency).
+
+- **Circuity:** The ratio of shortest routing distance to straight-line distance between origins and destionations. Values of 1 represent direct, lowest-circuity travel. The package controls the mean circuity among all network vertex pairs.
 
 ![circuity_visualization.png](Graphics/circuity_visualization.png)
 
-- **Inefficiency:** travel time along a least-time path divided by the time needed to traverse that same path at the maximum available roadway-class speed, averaged over all ordered pairs of distinct vertices. A value of 1 means travel at the maximum available speed along each least-time path.
+- **Inefficiency:** The travel time along a least-time path divided by the time needed to traverse that path at maximum speed. Value of 1 represent lowest possible inefficiency. The package controls the mean inefficiency among all network vertex pairs.
 
 ![inefficiency_visualization.png](Graphics/inefficiency_visualization.png)
 
-These are separate controls: CCA changes network connectivity, while ICA changes arc speeds without changing the resulting topology. The algorithms are heuristics, so requested targets are approximate rather than guaranteed.
+Circuity and inefficiency are defined as mathematically independent. The network generation process is thus divided across two steps. Given a set of intersections (vertices) uniformly distributed across a user-specified envelope, the Circuity-Control Algorithm (CCA) identifies which road segments (arcs) should connect them to approach user-desired circuity. The Inefficiency-Control Algorithm (ICA) determines the free-flow travel speed of each arc from a set of options to approach user-desired inefficiency.
 
 ## Installation
 
