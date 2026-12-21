@@ -11,7 +11,12 @@ The package provides stylized, directed road networks for routing experiments, s
 ## What the package controls
 
 - **Circuity:** shortest routing distance divided by straight-line distance, averaged over all ordered pairs of distinct vertices. A value of 1 represents direct travel.
+
+![circuity_visualization.png](Graphics/circuity_visualization.png)
+  
 - **Inefficiency:** travel time along a least-time path divided by the time needed to traverse that same path at the maximum available roadway-class speed, averaged over all ordered pairs of distinct vertices. A value of 1 means travel at the maximum available speed along each least-time path.
+
+![inefficiency_visualization.png](Graphics/inefficiency_visualization.png)
 
 These are separate controls: CCA changes network connectivity, while ICA changes arc speeds without changing the resulting topology. The algorithms are heuristics, so requested targets are approximate rather than guaranteed.
 
